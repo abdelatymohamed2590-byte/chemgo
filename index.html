@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كيمياء بلاي – تدرّب وإنت مبسوط</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6ff;--card:#fff;--ink:#1b2150;--mut:#69708f;--pri:#6c5ce7;--ok:#00b894;--bad:#e17055;--gold:#fdcb6e;--line:#e3e6f8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142b;--card:#1d2145;--ink:#eef0ff;--mut:#a3a9cf;--line:#2c3166;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12142b;--card:#1d2145;--ink:#eef0ff;--mut:#a3a9cf;--line:#2c3166;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.7}
+main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:2rem;margin:.2em 0;font-weight:900}
+.hero{background:linear-gradient(135deg,#6c5ce7,#00b894);color:#fff;border-radius:24px;padding:22px}
+.hero p{margin:.3em 0 0;opacity:.95}
+.stats{display:flex;gap:10px;margin:14px 0}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.4rem}
+.stat span{color:var(--mut);font-size:.8rem}
+h2{font-size:1.15rem;margin:22px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.btn{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:12px 16px;background:var(--pri);color:#fff;font-weight:700;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.topic{text-align:right;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px;font:inherit;cursor:pointer;transition:transform .15s}
+.topic:hover{transform:translateY(-3px)}
+.topic .e{font-size:1.8rem}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:12px}
+.q{font-size:1.2rem;font-weight:700;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:right;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:11px 14px;margin:8px 0;cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.exp{background:rgba(108,92,231,.12);border-radius:14px;padding:10px 14px;margin-top:10px}
+.big{font-size:3.4rem;text-align:center}
+.pop{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.lab{display:flex;align-items:flex-end;gap:16px;min-height:170px}
+.balloon{border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffeaa7,#fd79a8);transition:.2s;margin:auto}
+input[type=range]{width:100%;accent-color:var(--pri)}
+.hint{color:var(--mut);font-size:.85rem}
+footer{max-width:760px;margin:10px auto 0;padding:18px 16px 28px;text-align:center;color:var(--mut);border-top:1px solid var(--line);font-weight:700}
+footer b{color:var(--pri)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<footer>🧪 تم تطوير الموقع من قبل الأستاذ <b>عبدالعاطي محمد</b></footer>
+<script>
+const T=[["⚖️","نسبة الكتلة المئوية"],["🧪","الصيغة الأولية والجزيئية"],["🎈","قانون بويل"],["🌡️","الكلفن والحرارة"],["🔥","شارل وجاي لوساك"],["🧬","القانون العام للغازات"]];
+const Q=[
+[0,"عينة من مركب صيغته الافتراضية AB تحوي 20 g من A و 30 g من B. ما النسبة المئوية لكتلة B؟",["60%","40%","30%","20%"],0,"الكتلة الكلية = 50 g ← 30 ÷ 50 × 100 = 60%"],
+[0,"عينة من أكسيد الماغنسيوم MgO كتلتها 20 g. كم نسبة الأكسجين إذا كانت كتلة الماغنسيوم 12 g؟",["40%","45%","55%","60%"],0,"كتلة O = 20 − 12 = 8 g ← 8 ÷ 20 × 100 = 40%"],
+[0,"عند تحليل 20 g من الماء نتج 60% أكسجين. ما كتلة الهيدروجين الناتجة؟",["8 g","9 g","10 g","12 g"],0,"كتلة O = 60% × 20 = 12 g ← الهيدروجين = 20 − 12 = 8 g"],
+[0,"ما كتلة الماء في عينة ملح مائي كتلتها 10 g بعد تسخينها حتى أصبحت كتلتها 9.2 g؟",["0.8 g","8 g","9.2 g","10 g"],0,"الماء المفقود = الكتلة قبل − بعد = 10 − 9.2 = 0.8 g"],
+[1,"المركبان CH₃CHO و C₃H₇COOH متشابهان في ..",["الصيغة الأولية","الصيغة الجزيئية","الكتلة المولية","الخواص الكيميائية"],0,"كلاهما يُبسَّط إلى C₂H₄O: الأول C₂H₄O، والثاني C₄H₈O₂ نقسمه على 2."],
+[1,"أي المركبات التالية صيغته الأولية تُمثّل صيغته الجزيئية؟",["H₂O₂","C₆H₁₂","H₂O","C₆H₆"],2,"H₂O مش بتتبسّط أكتر. أما H₂O₂ فأوليتها HO، وC₆H₁₂ أوليتها CH₂، وC₆H₆ أوليتها CH."],
+[1,"الصيغة الأولية لجزيء الجلوكوز C₆H₁₂O₆ هي ..",["C₆H₁₂O₆","CH₂O","C₃H₆O₃","CHO"],1,"نقسم كل الأعداد على القاسم المشترك الأكبر (6) ← CH₂O"],
+[1,"كتلة مولية لمركب 28 g/mol وصيغته الأولية CH₂. ما صيغته الجزيئية؟ (C = 12 ، H = 1)",["C₂H₄","CH₂","C₃H₆","C₃H₈"],0,"كتلة CH₂ = 14 ← 28 ÷ 14 = 2 ← نضرب الصيغة في 2 ← C₂H₄"],
+[2,"عند ثبوت درجة الحرارة، أثر ضغط الغاز على حجمه ..",["يتناسب طرديًا","يتناسب عكسيًا","لا يتأثر الحجم","درجة الحرارة غير مؤثرة"],1,"قانون بويل: P × V = ثابت، يعني لو زاد الضغط يقل الحجم."],
+[2,"غاز حجمه 70 cm³ عند ضغط 100 Pa. ما حجمه عند ضغط 200 Pa بنفس درجة الحرارة؟",["15 cm³","35 cm³","140 cm³","210 cm³"],1,"الضغط تضاعف ← الحجم ينقص للنصف ← 70 ÷ 2 = 35"],
+[2,"ماذا يحدث لحجم عينة غاز عند زيادة الضغط عليها وفقًا لقانون بويل؟",["يزداد","يقل","يظل ثابتًا","يساوي صفرًا"],1,"علاقة عكسية: ضغط أكبر ← حجم أصغر."],
+[3,"إذا كانت درجة الحرارة 50 °C، فما درجة الحرارة المطلقة بالكلفن؟",["18 K","82 K","223 K","323 K"],3,"K = °C + 273 = 50 + 273 = 323"],
+[3,"درجة الحرارة 100 K تُعادل في تدريج سليزيوس ..",["173 °C","373 °C","−173 °C","−373 °C"],2,"°C = K − 273 = 100 − 273 = −173"],
+[3,"درجة غليان الماء في مقياس كلفن ..",["0 K","100 K","273 K","373 K"],3,"100 + 273 = 373 K"],
+[3,"درجة الصفر المطلق في مقياس كلفن تُعادل في تدريج سليزيوس ..",["−273 °C","−32 °C","212 °C","373 °C"],0,"0 K = 0 − 273 = −273 °C"],
+[3,"تتلاشى الفراغات بين ذرات غاز الهيليوم عند ..",["تجمد الماء","النقط الحرجة","الصفر المطلق","تجمد الغاز"],2,"عند الصفر المطلق تتوقف حركة الجسيمات تقريبًا ويقترب الحجم من الصفر (نظريًا)."],
+[3,"أي السوائل التالية يُستخدم في مقاييس درجات الحرارة؟",["البروم","اليود","الكحول","الكروم"],2,"الكحول (الملوّن غالبًا) يتمدد بانتظام ويُستخدم في الترمومترات."],
+[3,"أي تحويلات درجات الحرارة التالية غير صحيح؟",["88 K = −185 °C","−273 °C = 0 K","300 K = 361 °C","273 °C = 546 K"],2,"300 − 273 = 27 °C، مش 361. الباقي كله صح."],
+[4,"«عند ثبوت الضغط يتناسب حجم الغاز طرديًا مع درجة الحرارة المطلقة» هذا النص يُعبر عن قانون ..",["بويل","جاي لوساك","دالتون","شارل"],3,"ده قانون شارل: V ∝ T عند ضغط ثابت."],
+[4,"قانون شارل من قوانين الغازات يدرس العلاقة بين ..",["الضغط ودرجة الحرارة","درجة الحرارة والحجم","الضغط والحجم","الضغط وعدد المولات"],1,"شارل = حجم ودرجة حرارة (والضغط ثابت)."],
+[4,"عند ثبوت الضغط فإن حجم الغاز يزيد طرديًا في حالة ..",["نقص حجم الوعاء","نقص درجة الحرارة","زيادة حجم الوعاء","زيادة درجة الحرارة"],3,"الحجم يزيد مع زيادة درجة الحرارة (شارل)."],
+[4,"بالون مملوء بغاز حجمه 2 L عند 300 K. كم حجمه عند 150 K؟",["1 L","2 L","3 L","4 L"],0,"الحرارة نزلت للنصف ← الحجم ينزل للنصف ← 1 L"],
+[4,"غاز حجمه 3 L ودرجة حرارته 300 K تقلص حجمه إلى 2 L. كم تصبح درجة حرارته؟",["200 K","300 K","450 K","600 K"],0,"T₂ = T₁ × V₂/V₁ = 300 × 2/3 = 200 K"],
+[4,"يشغل غاز حجمًا 1 L عند 100 K. ما درجة الحرارة اللازمة لخفض الحجم إلى 0.5 L؟",["50 K","100 K","150 K","200 K"],0,"الحجم نزل للنصف ← الحرارة تنزل للنصف ← 50 K"],
+[4,"يتناسب ضغط الغاز طرديًا مع درجة حرارته عند ثبوت الحجم، وهذا ..",["قانون شارل","القانون العام للغازات","قانون بويل","قانون جاي لوساك"],3,"P ∝ T عند حجم ثابت ← جاي لوساك."],
+[4,"إطار هواء ضغطه 5 Pa عند 200 K. إذا أصبحت الحرارة 300 K ما الضغط الجديد؟",["7.5 Pa","10 Pa","12 Pa","15 Pa"],0,"P₂ = 5 × 300/200 = 7.5 Pa"],
+[5,"كم يصبح حجم عينة غاز إذا ضوعف ضغطها وخُفِّضت درجة حرارتها المطلقة إلى النصف؟",["لا يتغير","ربع الحجم الأصلي","نصف الحجم الأصلي","أربعة أمثال الحجم"],1,"V₂ = V₁ × (P₁/P₂) × (T₂/T₁) = V₁ × ½ × ½ = ¼ V₁"],
+[5,"5 L أكسجين عند 1 atm و 500 K. إذا زاد الضغط إلى 100 atm والحرارة إلى 1000 K فإن حجمه يصبح ..",["0.1 L","0.5 L","0.05 L","0.01 L"],0,"V₂ = 5 × (1/100) × (1000/500) = 0.1 L"]
+];
+const $=s=>document.querySelector(s),app=$('#app');
+let S={xp:0,best:0,done:{}};
+try{const r=localStorage.getItem('chemplay');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('chemplay',JSON.stringify(S))}catch(e){}};
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const ranks=[[90,"🏆 عالِم كيمياء"],[70,"🚀 محترف"],[50,"💪 شاطر"],[0,"🌱 كمّل وهتوصل"]];
+let run;
+
+function home(){
+  const solved=Object.keys(S.done).length;
+  app.innerHTML=`<div class="hero"><h1>🧪 كيمياء بلاي</h1><p>تدرّب على أسئلة القسم 4 وجمّع نقاط وحافظ على سلسلتك 🔥</p></div>
+  <div class="stats"><div class="stat"><b>${S.xp}</b><span>⭐ نقاط</span></div><div class="stat"><b>${S.best}</b><span>🔥 أطول سلسلة</span></div><div class="stat"><b>${solved}/${Q.length}</b><span>✅ أسئلة محلولة</span></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="start(null,10)">⚡ تحدي سريع (10 أسئلة)</button><button class="btn alt" onclick="start(null,99)">📚 كل الأسئلة</button></div>
+  <h2>اختار موضوع</h2><div class="grid">${T.map((t,i)=>{const n=Q.filter(q=>q[0]==i),d=n.filter(q=>S.done[Q.indexOf(q)]).length;return`<button class="topic" onclick="start(${i},99)"><div class="e">${t[0]}</div><b>${t[1]}</b><div class="hint">${d} من ${n.length}</div><div class="bar"><i style="width:${d/n.length*100}%"></i></div></button>`}).join('')}</div>
+  <h2>🎈 معمل شارل: حرّك الحرارة وشوف الحجم</h2>
+  <div class="card"><div class="lab"><div class="balloon" id="b"></div></div>
+  <input type="range" id="t" min="100" max="500" step="10" value="300" oninput="lab()"><div id="lt" class="q" style="text-align:center"></div>
+  <div class="hint">عند ثبوت الضغط: V ÷ T = ثابت. هنا 300 K يعطي 3 L، فكل ما سخّنت أكتر البالون يكبر.</div></div>`;
+  lab();
+}
+function lab(){const t=+$('#t').value,v=t/100,s=30+v*22;const b=$('#b');b.style.width=b.style.height=s+'px';$('#lt').textContent=`T = ${t} K (${t-273} °C) ← V = ${v.toFixed(1)} L`}
+
+function start(topic,n){
+  let pool=Q.map((q,i)=>({q,i})).filter(o=>topic===null||o.q[0]===topic);
+  pool=shuf(pool).slice(0,n);
+  run={list:pool.map(o=>{const idx=shuf([0,1,2,3]);return{i:o.i,t:o.q[0],q:o.q[1],o:idx.map(k=>o.q[2][k]),a:idx.indexOf(o.q[3]),e:o.q[4]}}),n:0,ok:0,st:0,xp:0,ans:false};
+  show();
+}
+function show(){
+  const c=run.list[run.n];
+  app.innerHTML=`<div class="top"><button class="btn alt" onclick="home()">✖</button><span>${T[c.t][0]} ${run.n+1}/${run.list.length}</span><span>🔥 ${run.st} &nbsp;⭐ ${run.xp}</span></div>
+  <div class="bar" style="height:12px"><i style="width:${run.n/run.list.length*100}%"></i></div>
+  <div class="card"><div class="q">${c.q}</div>${c.o.map((o,k)=>`<button class="opt" onclick="pick(${k})">${o}</button>`).join('')}<div id="fb"></div></div>`;
+  run.ans=false;
+}
+function pick(k){
+  if(run.ans)return;run.ans=true;
+  const c=run.list[run.n],bs=document.querySelectorAll('.opt');
+  bs.forEach(b=>b.disabled=true);bs[c.a].classList.add('ok');
+  let m;
+  if(k===c.a){run.ok++;run.st++;const g=10+Math.min(run.st,5)*2;run.xp+=g;S.xp+=g;S.done[c.i]=1;if(run.st>S.best)S.best=run.st;m=`<b>🎉 صح! +${g} نقطة</b>`}
+  else{bs[k].classList.add('bad');run.st=0;m=`<b>😅 قريب! الإجابة الصح باللون الأخضر</b>`}
+  save();
+  $('#fb').innerHTML=`<div class="exp pop">${m}<br>${c.e}</div><button class="btn" style="margin-top:12px;width:100%" onclick="next()">${run.n+1<run.list.length?'التالي ←':'شوف نتيجتك 🏁'}</button>`;
+}
+function next(){run.n++;run.n<run.list.length?show():end()}
+function end(){
+  const p=Math.round(run.ok/run.list.length*100),r=ranks.find(x=>p>=x[0])[1];
+  app.innerHTML=`<div class="card" style="text-align:center"><div class="big pop">${p>=70?'🎊':'💫'}</div><h1>${r}</h1><p class="q">جاوبت ${run.ok} من ${run.list.length} (${p}%) وكسبت ${run.xp} نقطة</p>
+  <button class="btn" onclick="home()">🏠 الرئيسية</button> <button class="btn alt" onclick="start(null,10)">⚡ جولة جديدة</button></div>`;
+}
+home();
+</script>
+</body>
+</html>
